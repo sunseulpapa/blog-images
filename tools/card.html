@@ -45,6 +45,33 @@ html,body{margin:0;padding:0;background:#fff}
 .g.cover .csub{position:absolute;left:70px;right:420px;top:520px;height:180px;color:#CFE3DF;font-weight:700;font-size:34px;line-height:1.4}
 .g.cover .cicon{position:absolute;right:70px;bottom:120px;width:330px;height:330px;border-radius:50%;background:#F4C24D;display:flex;align-items:center;justify-content:center}
 .g.cover .foot{color:#F4C24D}
+/* ---------- 머니빗의 금융지식창고: 생활가이드 틀(.g)을 색만 바꿔 쓴다 (k: m.cover 등) ---------- */
+.m .g{background:#F4F6FA;color:#1B2433}
+.m .g .head{background:#14233F}
+.m .g .badge{background:#F0B429;color:#14233F}
+.m .g .title{color:#F4F6FA}
+.m .g .foot{color:#14233F}
+.m .g .box{border-color:#14233F}
+.m .g .num{background:#F0B429;color:#14233F}
+.m .g .txt{color:#16202F}
+.m .g table{border-color:#14233F}
+.m .g th{background:#14233F;color:#F4F6FA}
+.m .g td{border-top-color:#DDE3EE}
+.m .g td:first-child{color:#14233F}
+.m .g tr:nth-child(even) td{background:#F0F3F9}
+.m .g .tag{background:#F0B429;color:#14233F}
+.m .g .lab{color:#14233F}
+.m .g .ck{border-color:#14233F}
+.m .g .tile{border-color:#14233F}
+.m .g .big{color:#14233F}
+.m .g .note{background:#F0B42933}
+.m .g .date{background:#14233F;color:#F4F6FA}
+.m .g .line{background:#F0B429}
+.m .g.cover{background:#14233F}
+.m .g.cover .ctitle{color:#F4F6FA}
+.m .g.cover .csub{color:#C9D3E6}
+.m .g.cover .cicon{background:#F0B429}
+.m .g.cover .foot{color:#F0B429}
 /* ---------- 윤슬 ---------- */
 .y{width:1000px;height:1000px;position:relative}
 .y svg{position:absolute;left:0;top:0}
@@ -105,6 +132,28 @@ const G = {
   store(s){ const I = arr(s.info,5); return `<div class="g">${ghead({badge:s.badge||'매장 정보',title:s.name})}<div class="body" style="gap:16px">${s.tag?`<div class="tag fit" data-min="22">${br(s.tag)}</div>`:''}${I.map(p=>`<div class="box" style="gap:18px">${gicon(labelIcon(p[0]||''),54,'#1E5A57',2)}<div class="lab fit" data-min="20">${esc(p[0])}</div><div class="val fit" data-min="20">${br(p[1])}</div></div>`).join('')}</div>${gfoot()}</div>`; },
   numbers(s){ const N = arr(s.nums,3); return `<div class="g">${ghead(s)}<div class="body"><div class="tiles">${N.map(n=>`<div class="tile">${n[2]?gicon(n[2],84,'#1E5A57',1.8):''}<div class="big fit" data-min="34">${esc(n[0])}</div><div class="tl fit" data-min="20">${br(n[1])}</div></div>`).join('')}</div>${s.note?`<div class="note fit" data-min="20">${br(s.note)}</div>`:''}</div>${gfoot()}</div>`; },
   schedule(s){ const S = arr(s.steps,5); return `<div class="g">${ghead(s)}<div class="body" style="gap:14px"><div class="line"></div>${S.map(p=>`<div class="tlrow"><div class="date fit" data-min="20">${br(p[0])}</div><div class="txt fit" data-min="22" style="font-size:32px">${br(p[1])}</div></div>`).join('')}</div>${gfoot()}</div>`; },
+};
+
+/* ================= 머니빗의 금융지식창고 (k: m.cover, m.summary, m.table, m.check, m.numbers, m.schedule) ================= */
+Object.assign(GI, {
+  chart:'<path d="M4 20V16l5-5 4 3 7-8v14z" fill="#F4C24D" stroke="none"/><path d="M4 16l5-5 4 3 7-8M3 20h18"/>',
+  down:'<path d="M4 20V8l5 5 4-3 7 8v2z" fill="#F4C24D" stroke="none"/><path d="M4 8l5 5 4-3 7 8M3 20h18"/>',
+  candle:'<rect x="5" y="8" width="4" height="8" rx="1" fill="#F4C24D"/><path d="M7 4v4M7 16v4"/><rect x="15" y="6" width="4" height="7" rx="1" fill="#F4C24D"/><path d="M17 3v3M17 13v6"/>',
+  globe:'<circle cx="12" cy="12" r="9" fill="#F4C24D"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  bank:'<path d="M3 9l9-5 9 5z" fill="#F4C24D"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/>',
+  bit:'<circle cx="12" cy="12" r="9" fill="#F4C24D"/><path d="M9.5 7.5h4a2.2 2.2 0 0 1 0 4.5h-4zM9.5 12h4.6a2.3 2.3 0 0 1 0 4.5H9.5zM9.5 7.5v9M11 6v1.5M13 6v1.5M11 16.5V18M13 16.5V18"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="#F4C24D"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z" fill="#F4C24D"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+  percent:'<circle cx="7.5" cy="7.5" r="3" fill="#F4C24D"/><circle cx="16.5" cy="16.5" r="3" fill="#F4C24D"/><path d="M19 5L5 19"/>',
+  doc:'<path d="M6 3h8l4 4v14H6z" fill="#F4C24D"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+});
+const MNAME = '머니빗의 금융지식창고';
+const mrender = (type, s) => {
+  const s2 = Object.assign({}, s); if (!s2.badge) s2.badge = MNAME; if (type === 'cover' && !s2.icon) s2.icon = 'chart';
+  let h = G[type](s2);
+  h = h.replace(/<div class="foot"([^>]*)>[\s\S]*?<\/div>/, (m0, a) => `<div class="foot"${a}>${gicon('chart', 28, /F4C24D/.test(a) ? '#F4C24D' : '#1E5A57', 2.2)}${MNAME}</div>`);
+  h = h.split('#1E5A57').join('#14233F').split('#F4C24D').join('#F0B429');
+  return `<div class="m">${h}</div>`;
 };
 
 /* ================= 윤슬 ================= */
@@ -337,6 +386,7 @@ function fitSvg(root){ let bad = []; root.querySelectorAll('text.sfit').forEach(
     const s = JSON.parse(raw); const k = String(s.k||''); const [kit, type] = k.split('.');
     let html;
     if (kit === 'g' && G[type]) html = G[type](s);
+    else if (kit === 'm' && G[type]) html = mrender(type, s);
     else if (kit === 'y' && Y[type]) html = `<div class="y">${Y[type](s, YT[s.theme] || YT.sage)}</div>`;
     else if (kit === 'a' && AR[type]) html = AR[type](s);
     else if (kit === 'img' && s.src) html = `<div style="width:1000px;height:1000px;background:${esc(s.bg||'#fff')}"><img id="im" src="${esc(s.src)}" style="width:1000px;height:1000px;object-fit:${s.fit==='cover'?'cover':'contain'}"></div>`;
